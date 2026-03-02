@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#050509">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <title>El Impostor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <div id="app">
+        <div id="start-screen" class="screen active">
+            <h1 class="glitch-logo">🕵️ EL IMPOSTOR</h1>
+            
+            <div class="setup-section">
+                <div class="input-group">
+                    <input type="text" id="player-name" placeholder="Ej. Juan..." autocomplete="off" maxlength="12">
+                    <button id="add-player-btn">+</button>
+                </div>
+                
+                <div id="player-badges-container">
+                    <ul id="player-list"></ul>
+                </div>
+            </div>
+
+            <div class="setup-section">
+                <h3>Elige Categorías (Multi)</h3>
+                <div id="categories-container"></div>
+            </div>
+
+            <button id="start-game-btn" class="main-btn pulses" disabled>¡INICIAR PARTIDA!</button>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <h2 id="turn-title">Turno de...</h2>
+            
+            <div id="swipe-area">
+                <div id="game-card">
+                    <div class="card-face card-secret">
+                        <div class="card-content">
+                            <p id="role-text"></p>
+                            <h3 id="secret-word"></h3>
+                        </div>
+                    </div>
+                    
+                    <div id="card-cover" class="card-face card-cover">
+                        <div class="fingerprint-icon">🕵️‍♂️</div>
+                        <p>Mantén presionado y desliza para espiar</p>
+                        <div class="swipe-arrow">↑</div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="next-turn-btn" class="secondary-btn">Pasar al siguiente</button>
+            
+            <div id="progress-indicator"></div>
+        </div>
+
+        <div id="end-screen" class="screen">
+            <h2 class="finish-title">⏱️ ¡A DEBATIR!</h2>
+            <p class="instruction-text">Hagan preguntas. Busquen incongruencias. Voten.</p>
+            
+            <div id="impostor-reveal-container">
+                <button id="reveal-impostor-btn" class="main-btn">REVELAR IMPOSTOR</button>
+                
+                <div id="impostor-result" class="hidden-content card-dynamic">
+                    <p class="label">El impostor era:</p>
+                    <h3 id="impostor-name" class="glitch-text">???</h3>
+                    <div id="word-reveal-box" class="hidden">
+                        <p class="word-label">La palabra era: <strong id="final-word"></strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="restart-btn" class="hidden secondary-btn">Jugar de nuevo</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
