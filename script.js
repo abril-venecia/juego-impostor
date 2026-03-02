@@ -45,10 +45,76 @@ function shuffleArray(array) {
 
 // Banco de Palabras
 const wordPools = {
-    animales: [ { word: 'Elefante', hint: 'Es muy pesado' }, { word: 'Delfín', hint: 'Es inteligente' }, { word: 'León', hint: 'Rey de la selva' }, { word: 'Pingüino', hint: 'Viste de gala' } ],
-    comida: [ { word: 'Pizza', hint: 'Caja cuadrada' }, { word: 'Sushi', hint: 'Usa palillos' }, { word: 'Hamburguesa', hint: 'Comida rápida' }, { word: 'Taco', hint: 'Usa tortilla' } ],
-    lugares: [ { word: 'Aeropuerto', hint: 'Gente va y viene' }, { word: 'Hospital', hint: 'Huele a limpieza' }, { word: 'Cine', hint: 'Se está a oscuras' }, { word: 'Biblioteca', hint: 'Silencio' } ],
-    paises: [ { word: 'Japón', hint: 'Tecnología avanzada' }, { word: 'México', hint: 'Comida picante' }, { word: 'Egipto', hint: 'Construcciones antiguas' }, { word: 'Francia', hint: 'Torre famosa' } ]
+    animales: [
+        { word: 'Carpincho', hint: 'Animal' }, { word: 'Hornero', hint: 'Animal' }, { word: 'Yaguareté', hint: 'Animal' }, { word: 'Puma', hint: 'Animal' },
+        { word: 'Cóndor', hint: 'Animal' }, { word: 'Guanaco', hint: 'Animal' }, { word: 'Perro callejero', hint: 'Animal' }, { word: 'Gato', hint: 'Animal' },
+        { word: 'Tardígrado', hint: 'Animal' }, { word: 'Ornitorrinco', hint: 'Animal' }, { word: 'Ajolote', hint: 'Animal' }, { word: 'Dragón de Komodo', hint: 'Animal' },
+        { word: 'Vaca', hint: 'Animal' }, { word: 'Caballo', hint: 'Animal' }, { word: 'Canguro', hint: 'Animal' }, { word: 'Tiranosaurio Rex', hint: 'Animal' },
+        { word: 'Paloma', hint: 'Animal' }, { word: 'Coatí', hint: 'Animal' }, { word: 'Pez Gota', hint: 'Animal' }, { word: 'Cucaracha', hint: 'Animal' }
+    ],
+    comida: [
+        { word: 'Asado', hint: 'Comida' }, { word: 'Empanadas', hint: 'Comida' }, { word: 'Choripán', hint: 'Comida' }, { word: 'Milanesa Napolitana', hint: 'Comida' },
+        { word: 'Locro', hint: 'Comida' }, { word: 'Pastel de papa', hint: 'Comida' }, { word: 'Alfajor', hint: 'Comida' }, { word: 'Dulce de leche', hint: 'Comida' },
+        { word: 'Sushi', hint: 'Comida' }, { word: 'Pizza', hint: 'Comida' }, { word: 'Tacos', hint: 'Comida' }, { word: 'Tomaco', hint: 'Comida' },
+        { word: 'Ñoquis del 29', hint: 'Comida' }, { word: 'Flan con crema', hint: 'Comida' }, { word: 'Caviar', hint: 'Comida' }, { word: 'Polenta', hint: 'Comida' },
+        { word: 'Ramen', hint: 'Comida' }, { word: 'Surströmming', hint: 'Comida' }, { word: 'Vitel Toné', hint: 'Comida' }, { word: 'Pancho con lluvia', hint: 'Comida' }
+    ],
+    bebidas: [
+        { word: 'Mate', hint: 'Bebida' }, { word: 'Fernet con Coca', hint: 'Bebida' }, { word: 'Vino Malbec', hint: 'Bebida' }, { word: 'Cerveza', hint: 'Bebida' },
+        { word: 'Tereré', hint: 'Bebida' }, { word: 'Café', hint: 'Bebida' }, { word: 'Té de manzanilla', hint: 'Bebida' }, { word: 'Jugo Tang', hint: 'Bebida' },
+        { word: 'Pritty de limón', hint: 'Bebida' }, { word: 'Gancia', hint: 'Bebida' }, { word: 'Pisco Sour', hint: 'Bebida' }, { word: 'Agua de Jamaica', hint: 'Bebida' },
+        { word: 'Leche chocolatada', hint: 'Bebida' }, { word: 'Sidra', hint: 'Bebida' }, { word: 'Licuado de banana', hint: 'Bebida' }, { word: 'Hidromiel', hint: 'Bebida' },
+        { word: 'Absenta', hint: 'Bebida' }, { word: 'Mate cocido', hint: 'Bebida' }, { word: 'Kombucha', hint: 'Bebida' }, { word: 'Amargo Obrero', hint: 'Bebida' }
+    ],
+    peliculas: [
+        { word: 'Nueve Reinas', hint: 'Película' }, { word: 'Relatos Salvajes', hint: 'Película' }, { word: 'El Secreto de sus Ojos', hint: 'Película' }, { word: 'Esperando la Carroza', hint: 'Película' },
+        { word: 'Titanic', hint: 'Película' }, { word: 'Shrek', hint: 'Película' }, { word: 'El Señor de los Anillos', hint: 'Película' }, { word: 'Matrix', hint: 'Película' },
+        { word: 'Toy Story', hint: 'Película' }, { word: 'Avengers', hint: 'Película' }, { word: 'Avatar', hint: 'Película' }, { word: 'Volver al Futuro', hint: 'Película' },
+        { word: 'El Padrino', hint: 'Película' }, { word: 'Sharknado', hint: 'Película' }, { word: 'Harry Potter', hint: 'Película' }, { word: 'Jurassic Park', hint: 'Película' },
+        { word: 'El Rey León', hint: 'Película' }, { word: 'Spiderman', hint: 'Película' }, { word: 'El Resplandor', hint: 'Película' }, { word: 'The Room', hint: 'Película' }
+    ],
+    marcas: [
+        { word: 'Manaos', hint: 'Marca' }, { word: 'Marolio', hint: 'Marca' }, { word: 'Guaymallén', hint: 'Marca' }, { word: 'MercadoLibre', hint: 'Marca' },
+        { word: 'Coca-Cola', hint: 'Marca' }, { word: 'Nike', hint: 'Marca' }, { word: 'Apple', hint: 'Marca' }, { word: 'Samsung', hint: 'Marca' },
+        { word: 'Adidas', hint: 'Marca' }, { word: 'Havanna', hint: 'Marca' }, { word: 'La Serenísima', hint: 'Marca' }, { word: 'Grido', hint: 'Marca' },
+        { word: 'Tesla', hint: 'Marca' }, { word: 'McDonalds', hint: 'Marca' }, { word: 'Ferrari', hint: 'Marca' }, { word: 'Playmobil', hint: 'Marca' },
+        { word: 'Nokia', hint: 'Marca' }, { word: 'Blockbuster', hint: 'Marca' }, { word: 'Capitán del Espacio', hint: 'Marca' }, { word: 'Cachafaz', hint: 'Marca' }
+    ],
+    famosos: [
+        { word: 'Ricardo Darín', hint: 'Persona Famosa' }, { word: 'Guillermo Francella', hint: 'Persona Famosa' }, { word: 'Lionel Messi', hint: 'Persona Famosa' }, { word: 'Moria Casán', hint: 'Persona Famosa' },
+        { word: 'Diego Maradona', hint: 'Persona Famosa' }, { word: 'Charly García', hint: 'Persona Famosa' }, { word: 'Mirtha Legrand', hint: 'Persona Famosa' }, { word: 'Susana Giménez', hint: 'Persona Famosa' },
+        { word: 'Leonardo DiCaprio', hint: 'Persona Famosa' }, { word: 'Brad Pitt', hint: 'Persona Famosa' }, { word: 'Tom Cruise', hint: 'Persona Famosa' }, { word: 'Anya Taylor-Joy', hint: 'Persona Famosa' },
+        { word: 'Keanu Reeves', hint: 'Persona Famosa' }, { word: 'Danny DeVito', hint: 'Persona Famosa' }, { word: 'Pedro Pascal', hint: 'Persona Famosa' }, { word: 'Chuck Norris', hint: 'Persona Famosa' },
+        { word: 'McLovin', hint: 'Persona Famosa' }, { word: 'Steve Buscemi', hint: 'Persona Famosa' }, { word: 'Hasbulla', hint: 'Persona Famosa' }, { word: 'Dibu Martínez', hint: 'Persona Famosa' }
+    ],
+    objetos: [
+        { word: 'Sifón de soda', hint: 'Objeto' }, { word: 'Pava eléctrica', hint: 'Objeto' }, { word: 'Pelopincho', hint: 'Objeto' }, { word: 'Termo Stanley', hint: 'Objeto' },
+        { word: 'Tarjeta SUBE', hint: 'Objeto' }, { word: 'Celular', hint: 'Objeto' }, { word: 'Auriculares', hint: 'Objeto' }, { word: 'Bidet', hint: 'Objeto' },
+        { word: 'Ojotas', hint: 'Objeto' }, { word: 'Plumbus', hint: 'Objeto' }, { word: 'Tenedor', hint: 'Objeto' }, { word: 'Almohada', hint: 'Objeto' },
+        { word: 'Espejo', hint: 'Objeto' }, { word: 'Desodorante a bolilla', hint: 'Objeto' }, { word: 'Sacacorchos', hint: 'Objeto' }, { word: 'Tupperware', hint: 'Objeto' },
+        { word: 'Encendedor', hint: 'Objeto' }, { word: 'Espumadera', hint: 'Objeto' }, { word: 'Boligoma', hint: 'Objeto' }, { word: 'Escarbadientes', hint: 'Objeto' }
+    ],
+    lugares: [
+        { word: 'El Obelisco', hint: 'Lugar o Construcción' }, { word: 'Casa Rosada', hint: 'Lugar o Construcción' }, { word: 'La Bombonera', hint: 'Lugar o Construcción' }, { word: 'El Monumental', hint: 'Lugar o Construcción' },
+        { word: 'Torre Eiffel', hint: 'Lugar o Construcción' }, { word: 'Estatua de la Libertad', hint: 'Lugar o Construcción' }, { word: 'Taj Mahal', hint: 'Lugar o Construcción' }, { word: 'Coliseo Romano', hint: 'Lugar o Construcción' },
+        { word: 'Machu Picchu', hint: 'Lugar o Construcción' }, { word: 'Muralla China', hint: 'Lugar o Construcción' }, { word: 'Pirámides de Egipto', hint: 'Lugar o Construcción' }, { word: 'Área 51', hint: 'Lugar o Construcción' },
+        { word: 'Springfield', hint: 'Lugar o Construcción' }, { word: 'La Atlántida', hint: 'Lugar o Construcción' }, { word: 'Puente de la Mujer', hint: 'Lugar o Construcción' }, { word: 'Glaciar Perito Moreno', hint: 'Lugar o Construcción' },
+        { word: 'Cataratas del Iguazú', hint: 'Lugar o Construcción' }, { word: 'Cementerio de la Recoleta', hint: 'Lugar o Construcción' }, { word: 'Stonehenge', hint: 'Lugar o Construcción' }, { word: 'El Pentágono', hint: 'Lugar o Construcción' }
+    ],
+    plantas: [
+        { word: 'Ceibo', hint: 'Planta' }, { word: 'Yerba Mate', hint: 'Planta' }, { word: 'Jacarandá', hint: 'Planta' }, { word: 'Palo Borracho', hint: 'Planta' },
+        { word: 'Girasol', hint: 'Planta' }, { word: 'Rosa', hint: 'Planta' }, { word: 'Cactus', hint: 'Planta' }, { word: 'Palmera', hint: 'Planta' },
+        { word: 'Pino', hint: 'Planta' }, { word: 'Planta Carnívora', hint: 'Planta' }, { word: 'Mandrágora', hint: 'Planta' }, { word: 'Loto', hint: 'Planta' },
+        { word: 'Bonsái', hint: 'Planta' }, { word: 'Bambú', hint: 'Planta' }, { word: 'Diente de león', hint: 'Planta' }, { word: 'Helecho', hint: 'Planta' },
+        { word: 'Ombú', hint: 'Planta' }, { word: 'Sauce llorón', hint: 'Planta' }, { word: 'Aloe Vera', hint: 'Planta' }, { word: 'Menta', hint: 'Planta' }
+    ],
+    cultura_pop: [
+        { word: 'El Pombero', hint: 'Mito / Cultura Pop' }, { word: 'Luz Mala', hint: 'Mito / Cultura Pop' }, { word: 'Gauchito Gil', hint: 'Mito / Cultura Pop' }, { word: 'El Chupacabras', hint: 'Mito / Cultura Pop' },
+        { word: 'Kame Hame Ha', hint: 'Mito / Cultura Pop' }, { word: 'Sable de luz', hint: 'Mito / Cultura Pop' }, { word: 'Pikachu', hint: 'Mito / Cultura Pop' }, { word: 'Batman', hint: 'Mito / Cultura Pop' },
+        { word: 'El anillo único', hint: 'Mito / Cultura Pop' }, { word: 'Esferas del Dragón', hint: 'Mito / Cultura Pop' }, { word: 'Máquina del misterio', hint: 'Mito / Cultura Pop' }, { word: 'DeLorean', hint: 'Mito / Cultura Pop' },
+        { word: 'Nahuelito', hint: 'Mito / Cultura Pop' }, { word: 'Slenderman', hint: 'Mito / Cultura Pop' }, { word: 'Rickroll', hint: 'Mito / Cultura Pop' }, { word: 'Nyan Cat', hint: 'Mito / Cultura Pop' },
+        { word: 'Doge', hint: 'Mito / Cultura Pop' }, { word: 'Tamagotchi', hint: 'Mito / Cultura Pop' }, { word: 'Tazos', hint: 'Mito / Cultura Pop' }, { word: 'Flogger', hint: 'Mito / Cultura Pop' }
+    ]
 };
 
 let players = [];
